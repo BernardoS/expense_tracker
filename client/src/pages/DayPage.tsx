@@ -1,147 +1,31 @@
-import React, { useMemo } from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
-import { Calendar, Plus, Sparkles, AlertCircle } from 'lucide-react';
-import { useExpense } from '@/contexts/ExpenseContext';
-import { Button } from '@/components/ui/button';
+import { AlertCircle, Calendar, Plus, Sparkles } from 'lucide-react';
 import { useLocation } from 'wouter';
+import { useExpense } from '@/contexts/ExpenseContext';
+import MascotSticker from '@/components/metabuddy/MascotSticker';
+import { getMascotState, mascotStates } from '@/components/metabuddy/mascotAssets';
+
+const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 export default function DayPage() {
   const { getDailySpent, getAdjustedDailyLimit, activeBudget } = useExpense();
   const [, setLocation] = useLocation();
-
   const today = new Date().toISOString().split('T')[0];
   const dailySpent = getDailySpent(today);
   const dailyLimit = getAdjustedDailyLimit(today);
   const dailyRemaining = Math.max(0, dailyLimit - dailySpent);
+  const percentage = dailyLimit > 0 ? Math.min(100, (dailySpent / dailyLimit) * 100) : 0;
+  const mascotState = getMascotState(dailySpent, dailyLimit);
+  const mascot = mascotStates[mascotState];
+  const dateLabel = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
 
-  const chartData = useMemo(() => {
-    return [
-      { name: 'Gasto', value: dailySpent },
-      { name: 'Disponível', value: dailyRemaining },
-    ];
-  }, [dailySpent, dailyRemaining]);
+  if (!activeBudget) return <div className="mx-auto flex min-h-[70vh] max-w-6xl items-center justify-center px-5 py-12"><section className="max-w-md rounded-2xl border-2 border-border bg-[#FDE047] p-8 text-center shadow-[4px_4px_0_#1A1A1A]"><Calendar className="mx-auto mb-5 h-14 w-14" /><h1 className="font-headline mb-3 text-3xl">Seu Dia</h1><p className="mb-7 text-lg text-foreground/70">Defina uma meta de gastos para começar.</p><button onClick={() => setLocation('/gastos')} className="rounded-2xl border-2 border-border bg-[#4F46E5] px-6 py-3 font-bold text-white shadow-[3px_3px_0_#1A1A1A]">Definir meta</button></section></div>;
 
-  const percentage = dailyLimit > 0 ? (dailySpent / dailyLimit) * 100 : 0;
-
-  if (!activeBudget) {
-    return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
-        <div className="text-center">
-          <div className="flex justify-center mb-6">
-            <Calendar className="w-16 h-16 text-primary" strokeWidth={1.5} />
-          </div>
-          <h1 className="font-headline text-3xl mb-4">Seu Dia</h1>
-          <p className="font-body text-lg mb-8 text-muted-foreground">Defina uma meta de gastos para começar!</p>
-          <button
-            onClick={() => setLocation('/gastos')}
-            className="px-8 py-3 bg-primary text-primary-foreground rounded-full font-medium uppercase text-sm tracking-wider shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5"
-          >
-            Definir Meta
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="min-h-screen bg-background pb-24">
-      <div className="container pt-8">
-        <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <Calendar className="w-8 h-8 text-primary" strokeWidth={1.5} />
-            <h1 className="font-headline text-3xl">Seu Dia</h1>
-          </div>
-          <p className="font-label text-muted-foreground">
-            {new Date().toLocaleDateString('pt-BR', { weekday: 'long', month: 'long', day: 'numeric' })}
-          </p>
-        </div>
-
-        {/* Chart Section */}
-        <div className="flex justify-center mb-8">
-          <div className="w-full max-w-sm m3-card p-6">
-            <ResponsiveContainer width="100%" height={280}>
-              <PieChart>
-                <Pie
-                  data={chartData}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={70}
-                  outerRadius={110}
-                  paddingAngle={2}
-                  dataKey="value"
-                  startAngle={90}
-                  endAngle={-270}
-                >
-                  <Cell fill="#6750a4" />
-                  <Cell fill="#e7e0ec" />
-                </Pie>
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        {/* Stats Card */}
-        <div className="m3-card p-8 mb-6">
-          <div className="text-center mb-8">
-            <p className="font-label text-muted-foreground mb-2">GASTO HOJE</p>
-            <p className="font-display text-5xl text-primary mb-6">
-              R$ {dailySpent.toFixed(2)}
-            </p>
-            <div className="w-full bg-muted rounded-full h-2 overflow-hidden">
-              <div
-                className="bg-primary h-full transition-all duration-300 rounded-full"
-                style={{ width: `${Math.min(percentage, 100)}%` }}
-              />
-            </div>
-            <p className="font-label text-muted-foreground mt-3">
-              {percentage.toFixed(0)}% DO LIMITE DIÁRIO
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div className="bg-primary/10 p-6 rounded-xl border border-primary/20">
-              <p className="font-label text-muted-foreground mb-2">LIMITE DIÁRIO</p>
-              <p className="font-headline text-2xl text-primary">
-                R$ {dailyLimit.toFixed(2)}
-              </p>
-            </div>
-            <div className="bg-accent/10 p-6 rounded-xl border border-accent/20">
-              <p className="font-label text-muted-foreground mb-2">DISPONÍVEL</p>
-              <p className="font-headline text-2xl text-accent">
-                R$ {dailyRemaining.toFixed(2)}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Status Message */}
-        <div className="text-center mb-8 p-6 rounded-xl bg-primary/5 border border-primary/20">
-          {dailyRemaining > 0 ? (
-            <div className="flex items-center justify-center gap-2">
-              <Sparkles className="w-5 h-5 text-primary" strokeWidth={2.5} />
-              <p className="font-title text-primary">
-                Você pode gastar até R$ {dailyRemaining.toFixed(2)} hoje!
-              </p>
-            </div>
-          ) : (
-            <div className="flex items-center justify-center gap-2">
-              <AlertCircle className="w-5 h-5 text-destructive" strokeWidth={2.5} />
-              <p className="font-title text-destructive">
-                Limite diário atingido!
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* Action Button */}
-        <button
-          onClick={() => setLocation('/gastos')}
-          className="w-full px-6 py-4 bg-accent text-accent-foreground rounded-full font-medium uppercase text-sm tracking-wider shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
-        >
-          <Plus className="w-5 h-5" strokeWidth={2.5} />
-          Adicionar Gasto
-        </button>
-      </div>
+  return <div className="mx-auto max-w-6xl px-5 py-8 lg:px-8">
+    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="font-label uppercase text-muted-foreground">{dateLabel}</p><h1 className="font-headline mt-1 text-3xl">Seu Dia</h1></div><button onClick={() => setLocation('/gastos')} className="flex items-center justify-center gap-2 rounded-2xl border-2 border-border bg-[#4F46E5] px-5 py-3 font-bold text-white shadow-[3px_3px_0_#1A1A1A]"><Plus className="h-5 w-5" /> Adicionar gasto</button></div>
+    <div className="grid gap-6 lg:grid-cols-12">
+      <section aria-label={`${mascot.label}: ${mascot.message}`} className={`flex w-full items-center gap-4 rounded-2xl border-2 border-border p-4 shadow-[3px_3px_0_#1A1A1A] lg:col-span-4 ${mascotState === 'positive' ? 'bg-[#D1FAE5]' : mascotState === 'attention' ? 'bg-[#FEF3C7]' : 'bg-[#FEE2E2]'}`}><MascotSticker state={mascotState} /><p className="font-title text-foreground">{mascot.message}</p></section>
+      <section className="rounded-2xl border-2 border-border bg-card p-6 shadow-[4px_4px_0_#1A1A1A] sm:p-8 lg:col-span-8"><div className="flex items-start justify-between gap-4"><div><p className="font-label uppercase text-muted-foreground">Disponível hoje</p><p className="font-display mt-1 text-4xl">{money(dailyRemaining)}</p></div><div className="rounded-2xl border-2 border-border bg-[#FEF9C3] px-4 py-2 text-center"><p className="font-headline text-xl">{Math.round(percentage)}%</p><p className="font-label">do limite usado</p></div></div><div className="mt-7 h-5 overflow-hidden rounded-full border-2 border-border bg-[#F8F7F4]" role="progressbar" aria-label="Limite diário usado" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(percentage)}><div className="h-full bg-[#4F46E5] transition-all duration-300" style={{ width: `${percentage}%` }} /></div><div className="mt-6 grid gap-4 sm:grid-cols-2"><div className="rounded-2xl border-2 border-border bg-[#EEF0FF] p-4"><p className="font-label uppercase">Limite diário</p><p className="font-headline mt-1 text-2xl">{money(dailyLimit)}</p></div><div className="rounded-2xl border-2 border-border bg-[#F3F1EC] p-4"><p className="font-label uppercase">Gasto hoje</p><p className="font-headline mt-1 text-2xl">{money(dailySpent)}</p></div></div></section>
     </div>
-  );
+    <section className={`mt-6 flex items-center gap-3 rounded-2xl border-2 border-border p-5 shadow-[3px_3px_0_#1A1A1A] ${dailyRemaining > 0 ? 'bg-[#EEF0FF]' : 'bg-red-50'}`}>{dailyRemaining > 0 ? <Sparkles className="h-5 w-5 text-[#4F46E5]" /> : <AlertCircle className="h-5 w-5 text-destructive" />}<p className="font-title">{dailyRemaining > 0 ? `Você pode gastar até ${money(dailyRemaining)} hoje.` : 'Limite diário atingido.'}</p></section><p className="mt-4 text-sm text-muted-foreground">Meta ativa: <strong className="text-foreground">{activeBudget.name}</strong></p>
+  </div>;
 }
