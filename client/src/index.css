@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -43,40 +44,40 @@
 }
 
 :root {
-  /* Material 3 Expressive Color Palette */
-  --primary: #6750a4; /* Primary Purple */
+  /* MetaBuddy soft brutalism light palette */
+  --primary: #4f46e5;
   --primary-foreground: #ffffff;
-  --sidebar-primary: #6750a4;
+  --sidebar-primary: #4f46e5;
   --sidebar-primary-foreground: #ffffff;
-  --chart-1: #6750a4; /* Primary */
-  --chart-2: #f06292; /* Secondary Pink */
-  --chart-3: #00bcd4; /* Tertiary Cyan */
-  --chart-4: #ff6f00; /* Orange */
-  --chart-5: #1976d2; /* Blue */
+  --chart-1: #4f46e5;
+  --chart-2: #fde047;
+  --chart-3: #047857;
+  --chart-4: #dc2626;
+  --chart-5: #525252;
   --radius: 0.75rem;
-  --background: #fffbfe; /* Light Background */
-  --foreground: #1c1b1f; /* Dark Text */
+  --background: #f8f7f4;
+  --foreground: #1a1a1a;
   --card: #ffffff;
-  --card-foreground: #1c1b1f;
+  --card-foreground: #1a1a1a;
   --popover: #ffffff;
   --popover-foreground: #1c1b1f;
-  --secondary: #625b71; /* Secondary Gray */
-  --secondary-foreground: #ffffff;
-  --muted: #e7e0ec; /* Light Gray */
-  --muted-foreground: #49454e;
-  --accent: #f06292; /* Secondary Pink */
+  --secondary: #eef0ff;
+  --secondary-foreground: #1a1a1a;
+  --muted: #f3f1ec;
+  --muted-foreground: #525252;
+  --accent: #fde047;
   --accent-foreground: #ffffff;
-  --destructive: #b3261e; /* Error Red */
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e7e0ec;
+  --border: #1a1a1a;
   --input: #ffffff;
-  --ring: #6750a4;
-  --sidebar: #fffbfe;
-  --sidebar-foreground: #1c1b1f;
-  --sidebar-accent: #f06292;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #e7e0ec;
-  --sidebar-ring: #6750a4;
+  --ring: #4f46e5;
+  --sidebar: #f8f7f4;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-accent: #fde047;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #1a1a1a;
+  --sidebar-ring: #4f46e5;
 }
 
 .dark {
@@ -120,8 +121,8 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Roboto', sans-serif;
-    letter-spacing: 0.5px;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -136,13 +137,13 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Roboto Flex', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: -0.25px;
   }
 
   .font-display {
-    font-family: 'Roboto Flex', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     font-size: 3.5rem;
     line-height: 4rem;
@@ -150,28 +151,28 @@
   }
 
   .font-headline {
-    font-family: 'Roboto Flex', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     font-size: 2rem;
     line-height: 2.5rem;
   }
 
   .font-title {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-weight: 700;
     font-size: 1.375rem;
     line-height: 1.75rem;
   }
 
   .font-body {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-weight: 400;
     font-size: 1rem;
     line-height: 1.5rem;
   }
 
   .font-label {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-weight: 500;
     font-size: 0.75rem;
     line-height: 1rem;
@@ -204,39 +205,38 @@
     min-width: 0;
   }
 
-  /* Material 3 Expressive Styles */
+  /* Shared soft-brutalism primitives used by existing pages. */
   .m3-card {
-    @apply bg-card text-card-foreground rounded-xl shadow-md border border-border;
-    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+    @apply bg-card text-card-foreground rounded-2xl border-2 border-border;
+    box-shadow: 4px 4px 0 #1a1a1a;
+    transition: transform 100ms ease-out, box-shadow 100ms ease-out;
   }
 
   .m3-card:hover {
-    @apply shadow-lg;
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 #1a1a1a;
   }
 
   .m3-button-filled {
-    @apply px-6 py-3 font-medium rounded-full transition-all duration-200 bg-primary text-primary-foreground;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
+    @apply px-6 py-3 font-bold rounded-2xl transition-all duration-100 bg-primary text-primary-foreground;
+    border: 2px solid #1a1a1a;
+    box-shadow: 3px 3px 0 #1a1a1a;
     font-size: 0.875rem;
     font-weight: 600;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
   }
 
   .m3-button-filled:hover {
-    @apply shadow-lg;
-    transform: translateY(-2px);
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #1a1a1a;
   }
 
   .m3-button-filled:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transform: translate(1px, 1px);
   }
 
   .m3-button-outlined {
-    @apply px-6 py-3 font-medium rounded-full transition-all duration-200 border-2 border-primary text-primary bg-transparent;
+    @apply px-6 py-3 font-bold rounded-2xl transition-all duration-100 border-2 border-primary text-primary bg-transparent;
     letter-spacing: 0.5px;
-    text-transform: uppercase;
     font-size: 0.875rem;
     font-weight: 600;
   }
@@ -246,7 +246,7 @@
   }
 
   .m3-button-tonal {
-    @apply px-6 py-3 font-medium rounded-full transition-all duration-200 bg-primary/15 text-primary;
+    @apply px-6 py-3 font-bold rounded-2xl transition-all duration-100 bg-secondary text-primary;
     letter-spacing: 0.5px;
     text-transform: uppercase;
     font-size: 0.875rem;
@@ -258,7 +258,9 @@
   }
 
   .m3-fab {
-    @apply fixed bottom-24 right-6 w-14 h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg;
+    @apply fixed bottom-24 right-6 w-14 h-14 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center;
+    border: 2px solid #1a1a1a;
+    box-shadow: 3px 3px 0 #1a1a1a;
     transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
   }
 
@@ -272,24 +274,25 @@
   }
 
   .m3-chip {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted text-foreground border border-border;
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-muted text-foreground border-2 border-border;
     font-size: 0.875rem;
     font-weight: 500;
   }
 
   .m3-chip-filled {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-primary-foreground border border-primary;
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground border-2 border-border;
     font-size: 0.875rem;
     font-weight: 500;
   }
 
   .m3-input {
-    @apply w-full px-4 py-3 rounded-lg border-2 border-border bg-input text-foreground;
+    @apply w-full px-4 py-3 rounded-xl border-2 border-border bg-input text-foreground;
     transition: border-color 0.2s;
   }
 
   .m3-input:focus {
     @apply border-primary outline-none;
+    box-shadow: 2px 2px 0 #1a1a1a;
   }
 
   .m3-input::placeholder {

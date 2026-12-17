@@ -17,7 +17,6 @@ export default function MonthPage() {
 
   // Generate chart data for each day of the meta period
   const chartData = useMemo(() => {
-    debugger;
     if (!activeBudget) return [];
 
     const startDate = parseLocalDate(activeBudget.startDate);

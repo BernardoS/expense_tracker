@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 
-const COLORS = ['#6750a4', '#f06292', '#00bcd4', '#4caf50', '#ff9800', '#9c27b0', '#2196f3', '#e91e63'];
+const COLORS = ['#4f46e5', '#fde047', '#047857', '#dc2626', '#525252', '#eef0ff', '#f59e0b', '#7c3aed'];
 
 export default function AnalysisPage() {
   const { activeBudget, expenses, getTotalBudget, getMonthlySpent, getExceededCategories, updateExpense, deleteExpense } = useExpense();
